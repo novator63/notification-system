@@ -1,6 +1,8 @@
 import model.NotificationType;
-import model.RecipientType;
+import service.NotificationService;
 import model.NotificationRequest;
+import model.NotificationResponse;
+import exception.InvalidRequestException;
 
 public class Main {
     
@@ -8,8 +10,17 @@ public class Main {
         
         NotificationRequest notificationRequest = new NotificationRequest(
             NotificationType.PUSH,
-            "Push notification message",
-            RecipientType.userId
+            "@notaperfect_solider",
+            "Push notification message"
         );
+
+        NotificationService notificationService = new NotificationService();
+        
+        try {
+            NotificationResponse response = notificationService.sendRequest(notificationRequest);
+        }
+        catch (InvalidRequestException e) {
+            System.err.println(e.getMessage());
+        }
     }
 }

@@ -2,14 +2,14 @@ package model;
 
 public class NotificationRequest {
     private final NotificationType notificationType;
+    private final String recipient;
     private final String message;
-    private final RecipientType recipientType;
 
-    public NotificationRequest(NotificationType notificationType, String message, RecipientType recipientType)
+    public NotificationRequest(NotificationType notificationType, String recipient, String message)
     {
         this.notificationType = notificationType;
+        this.recipient = recipient;
         this.message = message;
-        this.recipientType = recipientType;
     }
 
     public NotificationType getType()
@@ -22,8 +22,8 @@ public class NotificationRequest {
         return message;
     }
 
-        public RecipientType getRecipient()
+        public String getRecipient()
     {
-        return recipientType;
+        return recipient;
     }
 }
