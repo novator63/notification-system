@@ -1,5 +1,6 @@
 package factory;
+import sender.NotificationSender;
 
-public class NotificationSenderFactory {
-    
+public abstract class NotificationSenderFactory {
+    public abstract NotificationSender createSender();
 }

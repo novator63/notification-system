@@ -9,18 +9,20 @@ public class Main {
     public static void main(String[] args) {
         
         NotificationRequest notificationRequest = new NotificationRequest(
-            NotificationType.PUSH,
+            NotificationType.SMS,
             "@notaperfect_solider",
-            "Push notification message"
+            "SMS notification message"
         );
 
         NotificationService notificationService = new NotificationService();
         
         try {
             NotificationResponse response = notificationService.sendRequest(notificationRequest);
+            System.out.println(response.getMessage());
         }
         catch (InvalidRequestException e) {
             System.err.println(e.getMessage());
         }
+
     }
 }

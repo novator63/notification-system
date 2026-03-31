@@ -1,14 +1,14 @@
 package model;
 
 public class NotificationResponse {
-    private final String message;
+    private final String status;
 
-    public NotificationResponse(String message)
+    public NotificationResponse(String status)
     {
-        this.message = message;
+        this.status = status;
     }
 
     public String getMessage() {
-        return message;
+        return status;
     }
 }
